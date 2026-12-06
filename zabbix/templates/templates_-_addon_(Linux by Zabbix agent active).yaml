@@ -1,0 +1,71 @@
+zabbix_export:
+  version: '8.0'
+  template_groups:
+    - uuid: 846977d1dfed4968bc5f8bdb363285bc
+      name: 'Templates/Operating systems'
+  templates:
+    - uuid: cd21ce67bce04d0d997dd1a7a4e7223b
+      template: 'Linux by Zabbix agent active addon'
+      name: 'Linux by Zabbix agent active addon'
+      groups:
+        - name: 'Templates/Operating systems'
+      items:
+        - uuid: 046f1a8811854c99b87e4eedbf9d30c3
+          name: 'Utilization of CPU core ALL'
+          type: ZABBIX_ACTIVE
+          key: 'system.cpu.util[,idle,avg1]'
+          delay: 5s
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: '%'
+          preprocessing:
+            - type: JAVASCRIPT
+              parameters:
+                - 'return (100 - value);'
+          tags:
+            - tag: addon
+              value: cpu
+            - tag: component
+              value: cpu
+        - uuid: 7392afaf57b94541816716636db341ea
+          name: 'Space utilization'
+          key: 'vfs.fs.size[/,pused]'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          tags:
+            - tag: addon
+              value: storage
+            - tag: component
+              value: storage
+            - tag: filesystem
+              value: 'system disk'
+      discovery_rules:
+        - uuid: d8da63bc74124f25844759ffcf678a64
+          name: 'CPU Cores Discovery'
+          type: ZABBIX_ACTIVE
+          key: system.cpu.discovery
+          delay: 1h
+          lifetime: 1d
+          item_prototypes:
+            - uuid: 08f2c124102743bcbccf7b006f808b16
+              name: 'Utilization of CPU core {#CPU.NUMBER}'
+              type: ZABBIX_ACTIVE
+              key: 'system.cpu.util[{#CPU.NUMBER},idle,avg1]'
+              delay: 5s
+              history: 7d
+              value_type: FLOAT
+              trends: 90d
+              units: '%'
+              preprocessing:
+                - type: JAVASCRIPT
+                  parameters:
+                    - 'return (100 - value);'
+              tags:
+                - tag: addon
+                  value: cpu
+                - tag: component
+                  value: cpu
+      tags:
+        - tag: addon

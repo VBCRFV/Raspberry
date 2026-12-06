@@ -1,0 +1,154 @@
+zabbix_export:
+  version: '7.4'
+  template_groups:
+    - uuid: 3dcd5bbe90534f9e8eb5c2d53756af63
+      name: Templates/Power
+  templates:
+    - uuid: 4d3d39cdc29542a9a37d6de6f65537e6
+      template: 'POWERMAN ONLINE 1000 RT'
+      name: 'POWERMAN ONLINE 1000 RT'
+      description: |
+        UserParameter=py.UPS,python3 /opt/UPS/powerman.py
+        powerman.py -> https://github.com/VBCRFV/Megatec-Q1
+      groups:
+        - name: Templates/Power
+      items:
+        - uuid: b98e72637de04ce7adb9862b9598d34c
+          name: py.UPS
+          key: py.UPS
+          delay: 5s
+          history: 1h
+          value_type: TEXT
+          tags:
+            - tag: addon
+              value: power
+        - uuid: 5d00a7f57b774227998b1a2d0b150f67
+          name: battery_percent
+          type: DEPENDENT
+          key: ups.battery_percent
+          history: 7d
+          units: '%'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.battery_percent
+          master_item:
+            key: py.UPS
+          tags:
+            - tag: addon
+              value: addon
+        - uuid: 3c4ff201737b4fbab86216c7f3da3c20
+          name: battery_time
+          type: DEPENDENT
+          key: ups.battery_time
+          history: 7d
+          units: Минут
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.battery_time
+          master_item:
+            key: py.UPS
+          tags:
+            - tag: addon
+              value: power
+        - uuid: c864f8e106894a8f84d3c114827b5e7c
+          name: frequency
+          type: DEPENDENT
+          key: ups.frequency
+          history: 7d
+          value_type: FLOAT
+          units: Гц
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.frequency
+          master_item:
+            key: py.UPS
+          tags:
+            - tag: addon
+              value: power
+        - uuid: aa0ad390d3474083937e00b68e92cf4e
+          name: input_voltage
+          type: DEPENDENT
+          key: ups.input_voltage
+          history: 7d
+          value_type: FLOAT
+          units: V
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.input_voltage
+          master_item:
+            key: py.UPS
+          tags:
+            - tag: addon
+              value: power
+        - uuid: aa33a822a4e74d388e5540ae0fa3b425
+          name: load_current
+          type: DEPENDENT
+          key: ups.load_current
+          history: 7d
+          value_type: FLOAT
+          units: A
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.load_current
+          master_item:
+            key: py.UPS
+          tags:
+            - tag: addon
+              value: power
+        - uuid: 4a104afd39e44d27add2b6f96c2c9f1c
+          name: load_percent
+          type: DEPENDENT
+          key: ups.load_percent
+          history: 7d
+          units: '%'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.load_percent
+          master_item:
+            key: py.UPS
+          tags:
+            - tag: addon
+              value: power
+        - uuid: dbb73716cc9842c8bf19be176c7eba85
+          name: output_voltage
+          type: DEPENDENT
+          key: ups.output_voltage
+          history: 7d
+          value_type: FLOAT
+          units: V
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.output_voltage
+          master_item:
+            key: py.UPS
+          tags:
+            - tag: addon
+              value: power
+        - uuid: f47817ede9384c47a0696e24fdb1f612
+          name: temperature
+          type: DEPENDENT
+          key: ups.temperature
+          history: 7d
+          value_type: FLOAT
+          units: °C
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.temperature
+          master_item:
+            key: py.UPS
+          tags:
+            - tag: addon
+              value: power
+      tags:
+        - tag: class
+          value: power
+        - tag: target
+          value: powerman
